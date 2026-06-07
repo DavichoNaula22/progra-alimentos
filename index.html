@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Programador Inteligente de Alimentación para Diabéticos | Nutrición de Precisión</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="logo.png" alt="Logo Salud Diabetes" class="site-logo" width="80" height="80">
+            </div>
+            <div class="header-text">
+                <h1 class="main-title">Programador Inteligente de Alimentación para Diabéticos</h1>
+                <p class="subtitle">Planificación nutricional personalizada · Método Mifflin-St Jeor · Control glucémico exacto</p>
+            </div>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="#heroSection" class="nav-link">Inicio</a></li>
+                    <li><a href="#patientSection" class="nav-link">Datos del Paciente</a></li>
+                    <li><a href="#dashboardSection" class="nav-link">Dashboard</a></li>
+                    <li><a href="#mealPlanSection" class="nav-link">Plan Alimentario</a></li>
+                    <li><a href="#educationEvaluation" class="nav-link">Educación</a></li>
+                    <li><a href="#historySection" class="nav-link">Historial</a></li>
+                    <li><a href="info.html" class="nav-link" style="color: var(--green-primary); font-weight: 700;">📘 Información del Programa</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="heroSection" class="hero-section">
+            <div class="hero-container">
+                <h2 class="hero-title">Nutrición de Precisión para el Control de la Diabetes</h2>
+                <p class="hero-description">Cálculos basados en la ecuación Mifflin-St Jeor y construcción modular de platos para un control glucémico exacto.</p>
+                <button id="startEvaluationBtn" class="btn btn-primary btn-hero">Comenzar Planificación</button>
+            </div>
+        </section>
+
+        <!-- Sección informativa simplificada -->
+        <div class="info-callout-simple">
+            <div class="info-callout-inner">
+                <span class="info-icon">❓</span>
+                <p>¿No conoces lo que hace o para qué sirve este programa educativo?</p>
+                <a href="info.html" class="btn btn-primary btn-info">📖 Conocer el programa educativo</a>
+            </div>
+        </div>
+
+        <!-- 1. FORMULARIO DEL PACIENTE -->
+        <section id="patientSection" class="patient-section">
+            <h2 class="section-title">Datos del Paciente</h2>
+            <form id="patientForm" class="patient-form">
+                <fieldset class="form-fieldset">
+                    <legend class="fieldset-legend">Información Personal y Clínica</legend>
+                    <div class="form-group">
+                        <div>
+                            <label for="fullName" class="form-label">Nombre completo</label>
+                            <input type="text" id="fullName" name="fullName" class="form-input" placeholder="Ej: María García" required>
+                        </div>
+                        <div>
+                            <label for="age" class="form-label">Edad (años)</label>
+                            <input type="number" id="age" name="age" class="form-input" required>
+                        </div>
+                        <div>
+                            <label for="sex" class="form-label">Sexo</label>
+                            <select id="sex" name="sex" class="form-input" required>
+                                <option value="" disabled selected>Seleccione</option>
+                                <option value="masculino">Masculino</option>
+                                <option value="femenino">Femenino</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="weight" class="form-label">Peso (kg)</label>
+                            <input type="number" id="weight" name="weight" class="form-input" step="0.1" required>
+                        </div>
+                        <div>
+                            <label for="height" class="form-label">Estatura (cm)</label>
+                            <input type="number" id="height" name="height" class="form-input" required>
+                        </div>
+                        <div>
+                            <label for="diabetesType" class="form-label">Tipo de Diabetes</label>
+                            <select id="diabetesType" name="diabetesType" class="form-input" required>
+                                <option value="" disabled selected>Seleccione</option>
+                                <option value="tipo1">Tipo 1</option>
+                                <option value="tipo2">Tipo 2</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="activityLevel" class="form-label">Nivel de Actividad Física</label>
+                            <select id="activityLevel" name="activityLevel" class="form-input" required>
+                                <option value="" disabled selected>Seleccione</option>
+                                <option value="sedentario">Sedentario</option>
+                                <option value="ligero">Ligero</option>
+                                <option value="moderado">Moderado</option>
+                                <option value="intenso">Intenso</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="nutritionGoal" class="form-label">Objetivo Nutricional</label>
+                            <select id="nutritionGoal" name="nutritionGoal" class="form-input" required>
+                                <option value="" disabled selected>Seleccione</option>
+                                <option value="mantener">Mantener peso</option>
+                                <option value="perder">Perder peso</option>
+                                <option value="ganar">Ganar peso</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-generate">Generar Plan</button>
+                    <button type="button" id="clearFormBtn" class="btn btn-secondary">Limpiar</button>
+                    <button type="button" id="savePlanBtn" class="btn btn-secondary">Guardar Plan</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 2. DASHBOARD -->
+        <section id="dashboardSection" class="results-section">
+            <h2 class="section-title">Dashboard Nutricional</h2>
+            <div class="results-grid">
+                <div class="summary-card"><h3 class="card-title">IMC</h3><p><strong>Valor:</strong> <span id="imcValue" class="dynamic-data">--</span> kg/m²</p><p><strong>Clasificación:</strong> <span id="imcClassification" class="dynamic-data">--</span></p></div>
+                <div class="result-card"><h3 class="card-title">Calorías Mantenimiento</h3><p><span id="maintenanceCalories" class="dynamic-data">--</span> kcal</p></div>
+                <div class="result-card"><h3 class="card-title">Calorías Objetivo</h3><p><span id="targetCalories" class="dynamic-data">--</span> kcal</p></div>
+                <div class="result-card"><h3 class="card-title">Proteínas (g)</h3><p><span id="totalProtein" class="dynamic-data">--</span> g</p></div>
+                <div class="result-card"><h3 class="card-title">Carbohidratos (g)</h3><p><span id="totalCarbs" class="dynamic-data">--</span> g</p></div>
+                <div class="result-card"><h3 class="card-title">Grasas (g)</h3><p><span id="totalFat" class="dynamic-data">--</span> g</p></div>
+                <div class="result-card"><h3 class="card-title">Fibra Recomendada</h3><p><span id="fiberRecommend" class="dynamic-data">--</span> g</p></div>
+                <div class="result-card"><h3 class="card-title">Agua Recomendada</h3><p><span id="waterRecommend" class="dynamic-data">--</span> ml</p></div>
+                <div class="result-card"><h3 class="card-title">Objetivo Nutricional</h3><p><span id="dashboardNutritionGoal" class="dynamic-data">--</span></p></div>
+                <div class="result-card"><h3 class="card-title">Estado Nutricional</h3><p><span id="nutritionalStatus" class="dynamic-data">--</span></p></div>
+            </div>
+            <div class="alerts-container">
+                <div id="alertLowWeight" class="alert-badge hidden">⚠️ Alerta Bajo Peso</div>
+                <div id="alertOverweight" class="alert-badge hidden">⚠️ Alerta Sobrepeso</div>
+                <div id="alertObesity" class="alert-badge hidden">⚠️ Alerta Obesidad</div>
+                <div id="alertSedentary" class="alert-badge hidden">⚠️ Alerta Sedentarismo</div>
+                <div id="alertMetabolicRisk" class="alert-badge hidden">⚠️ Alerta Riesgo Metabólico</div>
+            </div>
+        </section>
+
+        <!-- 3. PLAN ALIMENTARIO (CORREGIDO) -->
+        <section id="mealPlanSection" class="meal-plan-section">
+            <h2 class="section-title">Plan Alimentario Personalizado</h2>
+            
+            <!-- Desayuno -->
+            <div class="meal-card">
+                <h3 class="meal-title">🥣 Desayuno</h3>
+                <div class="meal-details-grid">
+                    <div><label>Hora:</label> <input type="time" value="08:00" disabled></div>
+                    <div><label>Calorías:</label> <span id="breakfastCal">--</span> kcal</div>
+                    <div><label>Proteínas:</label> <span id="breakfastProt">--</span> g</div>
+                    <div><label>Carbohidratos:</label> <span id="breakfastCarbs">--</span> g</div>
+                    <div><label>Grasas:</label> <span id="breakfastFat">--</span> g</div>
+                </div>
+                <label>Alimentos:</label>
+                <ul id="breakfastFoods" class="meal-list"></ul>
+            </div>
+
+            <!-- Media Mañana -->
+            <div class="meal-card">
+                <h3 class="meal-title">🍎 Media Mañana</h3>
+                <div class="meal-details-grid">
+                    <div><label>Hora:</label> <input type="time" value="11:00" disabled></div>
+                    <div><label>Snack:</label> <span id="midMorningSnack">--</span></div>
+                    <div><label>Porciones:</label> <span id="midMorningPortion">--</span></div>
+                    <div><label>Calorías:</label> <span id="midMorningCal">--</span> kcal</div>
+                </div>
+            </div>
+
+            <!-- Almuerzo (estructura corregida visualmente con CSS) -->
+            <div class="meal-card">
+                <h3 class="meal-title">🍽️ Almuerzo</h3>
+                <div class="meal-details-grid">
+                    <div><label>Hora:</label> <input type="time" value="13:30" disabled></div>
+                    <div><label>Proteína:</label> <span id="lunchProtein">--</span></div>
+                    <div><label>Carbohidrato complejo:</label> <span id="lunchComplexCarbs">--</span></div>
+                    <div><label>Verduras:</label> <span id="lunchVeggies">--</span></div>
+                    <div><label>Bebida:</label> <span id="lunchDrink">--</span></div>
+                    <div><label>Calorías:</label> <span id="lunchCal">--</span> kcal</div>
+                    <div><label>Proteínas:</label> <span id="lunchProt">--</span> g</div>
+                    <div><label>Carbohidratos:</label> <span id="lunchCarbs">--</span> g</div>
+                    <div><label>Grasas:</label> <span id="lunchFat">--</span> g</div>
+                </div>
+            </div>
+
+            <!-- Merienda -->
+            <div class="meal-card">
+                <h3 class="meal-title">🍪 Merienda</h3>
+                <div class="meal-details-grid">
+                    <div><label>Hora:</label> <input type="time" value="17:00" disabled></div>
+                    <div><label>Snack:</label> <span id="snackName">--</span></div>
+                    <div><label>Calorías:</label> <span id="snackCal">--</span> kcal</div>
+                </div>
+            </div>
+
+            <!-- Cena -->
+            <div class="meal-card">
+                <h3 class="meal-title">🌙 Cena</h3>
+                <div class="meal-details-grid">
+                    <div><label>Hora:</label> <input type="time" value="20:00" disabled></div>
+                    <div><label>Calorías:</label> <span id="dinnerCal">--</span> kcal</div>
+                    <div><label>Proteínas:</label> <span id="dinnerProt">--</span> g</div>
+                    <div><label>Carbohidratos:</label> <span id="dinnerCarbs">--</span> g</div>
+                    <div><label>Grasas:</label> <span id="dinnerFat">--</span> g</div>
+                </div>
+                <label>Alimentos:</label>
+                <ul id="dinnerFoods" class="meal-list"></ul>
+            </div>
+
+            <!-- Totales -->
+            <div class="totals-card">
+                <h3>Resumen Nutricional Diario</h3>
+                <div class="totals-grid">
+                    <div><strong>Calorías Totales:</strong> <span id="totalDailyCal">--</span> kcal</div>
+                    <div><strong>Proteínas Totales:</strong> <span id="totalDailyProt">--</span> g</div>
+                    <div><strong>Carbohidratos Totales:</strong> <span id="totalDailyCarbs">--</span> g</div>
+                    <div><strong>Grasas Totales:</strong> <span id="totalDailyFat">--</span> g</div>
+                    <div><strong>Fibra Total:</strong> <span id="totalDailyFiber">--</span> g</div>
+                    <div><strong>Agua Total:</strong> <span id="totalDailyWater">--</span> ml</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. RECOMENDACIONES -->
+        <section id="recommendationsSection" class="recommendations-section">
+            <h2 class="section-title">Recomendaciones Personalizadas</h2>
+            <div class="risk-controls">
+                <div class="result-card"><strong>Nivel de Riesgo:</strong> <span id="riskLevel">--</span></div>
+                <div class="result-card"><strong>Control Glucémico:</strong> <span id="glycemicControl">--</span></div>
+                <div class="result-card"><strong>Control de Carbohidratos:</strong> <span id="carbsControl">--</span></div>
+                <div class="result-card"><strong>Control de Peso:</strong> <span id="weightControl">--</span></div>
+                <div class="result-card"><strong>Nivel de Hidratación:</strong> <span id="hydrationLevel">--</span></div>
+            </div>
+            <ul id="recommendationsList" class="recommendations-list"></ul>
+        </section>
+
+        <!-- 5. ÍNDICE GLUCÉMICO -->
+        <section id="glycemicIndexSection" class="education-section">
+            <h2 class="section-title">Índice Glucémico de Alimentos</h2>
+            <div class="cards-grid">
+                <div class="edu-card"><h4>✅ Alimentos Permitidos (IG bajo)</h4><ul><li>Vegetales verdes, brócoli, espinaca</li><li>Legumbres (lentejas, garbanzos)</li><li>Frutos rojos, manzana, pera</li><li>Avena integral, quinoa</li></ul></div>
+                <div class="edu-card"><h4>⚠️ Alimentos Moderados (IG medio)</h4><ul><li>Arroz integral, pasta integral</li><li>Plátano, uvas, mango</li><li>Pan integral, trigo sarraceno</li></ul></div>
+                <div class="edu-card"><h4>❌ Alimentos Restringidos (IG alto)</h4><ul><li>Azúcar refinada, dulces, refrescos</li><li>Pan blanco, arroz blanco</li><li>Patatas fritas, cereales azucarados</li></ul></div>
+            </div>
+        </section>
+
+        <!-- 6. EDUCACIÓN Y EVALUACIÓN MEJORADA -->
+        <section id="educationEvaluation" class="evaluation-section">
+            <h2 class="section-title">Programa Educativo</h2>
+            <div class="cards-grid">
+                <div class="edu-card"><h4>🎯 Objetivos del Programa</h4><p>Mejorar el control glucémico, adoptar hábitos saludables y reducir complicaciones.</p></div>
+                <div class="edu-card"><h4>📘 Contenido Educativo</h4><p>Módulos: conteo de carbohidratos, índice glucémico, planificación de comidas, etiquetado nutricional.</p></div>
+                <div class="edu-card"><h4>📝 Actividades Educativas</h4><p>Registro de alimentos, calculadora de raciones, cuestionarios interactivos.</p></div>
+            </div>
+
+            <h3 class="card-title" style="text-align:center;">📋 Evaluación de Conocimientos en Diabetes y Nutrición</h3>
+            <p style="text-align: center; margin-bottom: 1.5rem; color: var(--text-secondary);">Responde las siguientes preguntas para medir tu nivel de comprensión sobre el manejo de la diabetes y alimentación saludable.</p>
+            
+            <form id="evaluationForm" class="evaluation-form">
+                <div class="form-group">
+                    <p class="question-text">1. ¿Qué es el índice glucémico (IG)?</p>
+                    <label class="radio-label"><input type="radio" name="q1" value="correcto" required> La velocidad a la que un alimento eleva la glucosa en sangre</label>
+                    <label class="radio-label"><input type="radio" name="q1" value="incorrecto"> La cantidad total de carbohidratos que tiene un alimento</label>
+                    <label class="radio-label"><input type="radio" name="q1" value="incorrecto"> El contenido de fibra de un alimento</label>
+                </div>
+                <div class="form-group">
+                    <p class="question-text">2. ¿Cuál de los siguientes alimentos tiene IG bajo y es recomendado para diabéticos?</p>
+                    <label class="radio-label"><input type="radio" name="q2" value="incorrecto" required> Pan blanco</label>
+                    <label class="radio-label"><input type="radio" name="q2" value="correcto"> Lentejas cocidas</label>
+                    <label class="radio-label"><input type="radio" name="q2" value="incorrecto"> Arroz blanco</label>
+                </div>
+                <div class="form-group">
+                    <p class="question-text">3. Según la ecuación Mifflin-St Jeor, ¿qué factor NO influye en el metabolismo basal?</p>
+                    <label class="radio-label"><input type="radio" name="q3" value="incorrecto" required> Edad</label>
+                    <label class="radio-label"><input type="radio" name="q3" value="correcto"> Nivel de glucosa en sangre</label>
+                    <label class="radio-label"><input type="radio" name="q3" value="incorrecto"> Sexo</label>
+                </div>
+                <div class="form-group">
+                    <p class="question-text">4. ¿Qué cantidad de agua se recomienda aproximadamente para una persona con diabetes (según peso)?</p>
+                    <label class="radio-label"><input type="radio" name="q4" value="incorrecto" required> 15 ml por kg de peso</label>
+                    <label class="radio-label"><input type="radio" name="q4" value="correcto"> 35 ml por kg de peso</label>
+                    <label class="radio-label"><input type="radio" name="q4" value="incorrecto"> 50 ml por kg de peso</label>
+                </div>
+                <div class="form-group">
+                    <p class="question-text">5. ¿Cuál es la distribución recomendada de macronutrientes para un plan de alimentación para diabetes según la ADA?</p>
+                    <label class="radio-label"><input type="radio" name="q5" value="incorrecto" required> 40% carbohidratos, 30% proteínas, 30% grasas</label>
+                    <label class="radio-label"><input type="radio" name="q5" value="correcto"> 45% carbohidratos, 25% proteínas, 30% grasas</label>
+                    <label class="radio-label"><input type="radio" name="q5" value="incorrecto"> 55% carbohidratos, 20% proteínas, 25% grasas</label>
+                </div>
+                <div class="form-group">
+                    <p class="question-text">6. ¿Cuál de las siguientes afirmaciones sobre la fibra es CORRECTA?</p>
+                    <label class="radio-label"><input type="radio" name="q6" value="correcto" required> Ayuda a controlar la glucosa y reduce el colesterol</label>
+                    <label class="radio-label"><input type="radio" name="q6" value="incorrecto"> Solo se encuentra en productos de origen animal</label>
+                    <label class="radio-label"><input type="radio" name="q6" value="incorrecto"> No debe consumirse en diabetes porque interfiere con la insulina</label>
+                </div>
+                <div class="form-group">
+                    <p class="question-text">7. ¿Qué método de planificación de comidas es más útil para el control glucémico?</p>
+                    <label class="radio-label"><input type="radio" name="q7" value="incorrecto" required> Contar solo las calorías totales</label>
+                    <label class="radio-label"><input type="radio" name="q7" value="correcto"> Método del plato (½ verduras, ¼ proteína, ¼ carbohidratos)</label>
+                    <label class="radio-label"><input type="radio" name="q7" value="incorrecto"> Ayuno intermitente estricto</label>
+                </div>
+                <div class="form-group">
+                    <p class="question-text">8. ¿Cuál es el objetivo principal del programa educativo de alimentación para diabéticos?</p>
+                    <label class="radio-label"><input type="radio" name="q8" value="correcto" required> Empoderar al paciente para tomar decisiones informadas sobre su alimentación</label>
+                    <label class="radio-label"><input type="radio" name="q8" value="incorrecto"> Eliminar todos los carbohidratos de la dieta</label>
+                    <label class="radio-label"><input type="radio" name="q8" value="incorrecto"> Sustituir la medicación por alimentos específicos</label>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">✅ Evaluar mis conocimientos</button>
+            </form>
+
+            <div id="evaluationResult" class="evaluation-result-container hidden">
+                <h3>Resultado: <span id="evaluationScore"></span> / 100</h3>
+                <div><strong>Puntaje:</strong> <span id="evalPoints"></span> | <strong>Porcentaje:</strong> <span id="evalPercent"></span>%</div>
+                <div><strong>Nivel de Aprendizaje:</strong> <span id="learningLevel"></span></div>
+                <div id="evaluationFeedback" class="feedback-content"></div>
+                <div class="progress-bar-container"><div id="progressBar" class="progress-bar"></div></div>
+            </div>
+        </section>
+
+        <!-- 7. HISTORIAL -->
+        <section id="historySection" class="history-section">
+            <h2 class="section-title">Historial de Pacientes</h2>
+            <div class="history-controls">
+                <button id="viewHistoryBtn" class="btn btn-secondary">Ver Historial</button>
+                <button id="deleteHistoryBtn" class="btn btn-danger">Eliminar Historial</button>
+            </div>
+            <div class="table-responsive">
+                <table class="history-table">
+                    <thead>
+                        <tr><th>Fecha</th><th>Nombre</th><th>IMC</th><th>Calorías</th><th>Proteínas</th><th>Carbohidratos</th><th>Grasas</th><th>Tipo Diabetes</th></tr>
+                    </thead>
+                    <tbody id="historyTableBody"></tbody>
+                </table>
+            </div>
+            <p id="noHistoryMessage" class="no-history-message">No hay registros guardados.</p>
+            <div style="margin-top: 2rem;">
+                <h3 class="card-title">Evolución de Indicadores</h3>
+                <div class="results-grid">
+                    <div class="result-card"><strong>Historial IMC:</strong> <span id="historyIMCList">--</span></div>
+                    <div class="result-card"><strong>Historial Calorías:</strong> <span id="historyCalList">--</span></div>
+                    <div class="result-card"><strong>Historial Macronutrientes:</strong> <span id="historyMacroList">--</span></div>
+                    <div class="result-card"><strong>Historial Tipo Diabetes:</strong> <span id="historyDiabetesList">--</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; <span id="currentYear"></span> Programador Nutricional de Precisión para Diabetes. Todos los derechos reservados.</p>
+        <p style="margin-top: var(--space-2);"><a href="info.html" style="color: var(--green-secondary);">📘 Conoce más sobre nuestro programa educativo</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
